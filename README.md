@@ -1,8 +1,53 @@
 # LingoFuse-tsAgent — TypeScript Client for Z-AgentHub
 
+English | [简体中文](README_zh.md)
+
 **Official TypeScript/Node.js client for [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub).** It talks to the unified LingoFuse JSON protocol and does not contain a self-hosted Python LLM or agent service.
 
 All agent capabilities — local or remote models, multimodal input, structured output, sessions, task orchestration, MCP and authentication — are provided by Z-AgentHub. This package supplies the TypeScript client, protocol types and an interoperability probe.
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## TypeScript: turn intent into type-checked product changes
+
+Web teams move fast because TypeScript catches mistakes before users do. An Agent is useful in that loop only when its output is checked by the same compiler, schemas and tests that guard human changes.
+
+### What this client helps a team do
+
+- Keep a typed TypeScript client and protocol types in the product; Z-AgentHub handles models and sessions, while the app keeps compiler-grade contracts.
+- Expose schema checks, test runners and codegen steps as tools so an Agent can plan, run them, and react to real failures.
+- Use the same session from IDE helpers, CI jobs and a web console, with every change backed by a reproducible command.
+
+### The loop from request to a verifiable change
+
+```mermaid
+flowchart LR
+    Idea["Natural language change"] --> Client["ZAgentHubClient"]
+    Client --> Hub["Z-AgentHub plan"]
+    Hub --> Tools["Schema check / typecheck / tests"]
+    Tools --> Diff["Typed diff"]
+    Diff --> Gate{"Checks pass?"}
+    Gate -- "yes" --> PR["Reviewable pull request"]
+    Gate -- "no" --> Hub
+```
+
+### Where TypeScript teams lose time
+
+- Generics and declaration files are hard to get right; generated code often compiles yet carries the wrong type at the boundary.
+- Shared types between frontend, backend and worker drift, and runtime validation gets duplicated in every service.
+- An Agent that can edit files but cannot run type checks or tests just moves review work back to a human.
+
+### Web change: failure mode and guardrail
+
+| Change | Common failure | Guardrail here |
+| --- | --- | --- |
+| New API client | Compiles with wrong shape | Shared types plus schema check |
+| UI state update | Implicit any leaks | Strict TypeScript tool |
+| Refactor route | Tests skipped | CI test tool in session |
+
+TypeScript owns the contract and the product loop; Z-AgentHub owns the reasoning and session state. This repository ships the client, protocol types and probe that connect them.
 
 ---
 

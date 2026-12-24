@@ -1,8 +1,53 @@
 # LingoFuse-tsAgent — Z-AgentHub 的 TypeScript 客户端
 
+[English](README.md) | 简体中文
+
 **LingoFuse-tsAgent 是 [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) 的官方 TypeScript/Node.js 客户端。** 它通过统一的 LingoFuse JSON 协议连接服务端，不包含自建 Python LLM/Agent 服务。
 
 所有智能体能力——本地/远程模型、多模态输入、结构化输出、会话、任务编排、MCP 与鉴权——统一由 Z-AgentHub 提供；本包只提供 TypeScript 客户端、协议类型与互通探针。
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## TypeScript：把自然语言变成能过类型检查的产品改动
+
+Web 团队跑得快，是因为 TypeScript 能在用户发现前拦住错误。Agent 只有接受同一套编译器、Schema 和测试约束，才能真正进入这个循环。
+
+### 这个客户端帮团队做什么
+
+- 在产品里保留类型化 TypeScript 客户端和协议类型；Z-AgentHub 负责模型与会话，应用守住编译器级契约。
+- 把 Schema 校验、测试运行器和代码生成步骤暴露成工具，让 Agent 根据真实失败继续修正。
+- IDE 助手、CI 任务和 Web 控制台共用会话，每次改动都有可复现命令作证。
+
+### 从需求到可验证改动的闭环
+
+```mermaid
+flowchart LR
+    Idea["自然语言改动"] --> Client["ZAgentHubClient"]
+    Client --> Hub["Z-AgentHub 规划"]
+    Hub --> Tools["Schema 校验 / 类型检查 / 测试"]
+    Tools --> Diff["类型化改动"]
+    Diff --> Gate{"检查通过？"}
+    Gate -- "是" --> PR["可评审的合并请求"]
+    Gate -- "否" --> Hub
+```
+
+### TypeScript 团队真正耗时的地方
+
+- 泛型和声明文件很难写对；生成的代码常常能编译，却在边界上传错类型。
+- 前端、后端和 Worker 共享的类型会漂移，运行时校验在每个服务里重复一遍。
+- 只会改文件、不能跑类型检查和测试的 Agent，只是把审查工作又丢回给人。
+
+### Web 改动：常见失败与护栏
+
+| 改动 | 常见失败 | 这里的护栏 |
+| --- | --- | --- |
+| 新增 API 客户端 | 编译过但结构错 | 共享类型加 Schema 校验 |
+| 更新 UI 状态 | 隐式 any 泄漏 | 严格 TypeScript 工具 |
+| 重构路由 | 测试被跳过 | 会话内运行 CI 测试 |
+
+TypeScript 守契约和产品循环，Z-AgentHub 推理并保存会话。本仓库提供连接两者的客户端、协议类型与探针。
 
 ---
 
