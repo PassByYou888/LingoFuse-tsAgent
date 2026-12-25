@@ -2,7 +2,7 @@
 
 > **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/LingoFuse-tsAgent/issues)
 
-English | [Chinese](README_zh.md)
+> Chinese version: [readme_zh.md](readme_zh.md) | English version: [readme.md](readme.md)
 
 **Official TypeScript/Node.js client for [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub).** It talks to the unified LingoFuse JSON protocol and does not contain a self-hosted Python LLM or agent service.
 
